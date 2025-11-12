@@ -1,18 +1,23 @@
 package Task6;
 
 import Task5.Clock;
+import eduni.distributions.Bernoulli;
 import eduni.distributions.Beta;
-
 import java.util.ArrayList;
 import java.util.List;
-
+import eduni.distributions.Poisson;
+import eduni.distributions.RandomGenerator;
 
 public class ArrivalProcess {
 
     private String eventType;
+    private Bernoulli bernoulli;
     private Beta beta;
+    private Poisson poisson;
+    private RandomGenerator randomGen;
 
-    // I have no idea what shapeA and shapeB inside parameters!
+
+    // checking different distributions
     public ArrivalProcess(String eventType, double shapeB, double shapeA) {
         this.eventType = eventType;
         this.beta = new Beta(shapeA, shapeB);
@@ -20,11 +25,12 @@ public class ArrivalProcess {
 
     public ArrivalProcess(String eventType) {
         this.eventType = eventType;
-        this.beta = new Beta(0.5, 3);
+        this.poisson = new Poisson(0.5);
+        this.randomGen = new RandomGenerator();
     }
 
     void generateArrival(List<Event> e) {
-        double interArrival = (beta.sample()) + 1;
+        double interArrival = (randomGen.sample()) + 1;
 //        System.out.println("InterArrival: " + interArrival);
         double newTime = (double) (Clock.getInstance().getTime() + interArrival);
 //        System.out.println("New Time: " + newTime);

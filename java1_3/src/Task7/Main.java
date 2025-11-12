@@ -6,7 +6,7 @@ public class Main {
         Clock clock = Clock.getInstance();
         List<Event> events = new ArrayList<>();
         ArrivalProcess arrivalProcess = new ArrivalProcess(EventType.ARRIVAL);
-        ServicePoint servicePoint = new ServicePoint(3);
+        ServicePoint servicePoint = new ServicePoint(2);
 
         while (events.size() < 10) {
             arrivalProcess.generateArrival(events);
